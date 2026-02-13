@@ -1,0 +1,158 @@
+:root {
+  --pink-main: #e85d8e;
+  --pink-hover: #d94c7c;
+  --plain-bg: #f4f4f6;
+  --plain-section: #fff6f9;
+  --text-main: #2d2d32;
+  --text-secondary: #6e6e73;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: linear-gradient(
+    135deg,
+    var(--white) 0%,
+    var(--plain-bg) 40%,
+    var(--plain-section) 60%,
+    var(--pink-main) 100%
+  );
+}
+
+h1 {
+  color: var(--pink-main);
+  font-family: "Courier New", Courier, monospace;
+}
+.letter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  max-width: 800px;
+}
+.text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  max-width: 800px;
+  background-color: var(--plain-bg);
+  border: 1px solid var(--pink-main);
+  box-shadow: 5px 6px 6px var(--pink-main);
+  border-radius: 10px;
+  font-family: "Courier New", Courier, monospace;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s ease;
+  z-index: 3;
+}
+
+.text.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+p {
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--pink-main);
+  margin: 28px;
+}
+
+button {
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: var(--pink-hover);
+  background-color: var(--plain-bg);
+  margin: 30px;
+  padding: 30px;
+  border: 1px solid var(--pink-hover);
+  border-radius: 20px;
+  transition: transform 0.3s ease;
+}
+
+button:hover {
+  color: var(--text-main);
+  background-color: var(--pink-main);
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+dotlottie-wc:hover {
+  cursor: pointer;
+}
+
+body.blur::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 1;
+}
+
+#animation {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+#animation.shrink {
+  transform: scale(0.6);
+  opacity: 0.4;
+}
+
+#yesBtn {
+  transition: transform 0.2s ease;
+}
+
+#loveMessage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: all 0.5s ease;
+  z-index: 10;
+  text-align: center;
+}
+
+#loveMessage h1 {
+  font-size: 60px;
+  color: var(--pink-main);
+  animation: pulse 1s infinite alternate;
+}
+
+#loveMessage.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* Animation battement */
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
